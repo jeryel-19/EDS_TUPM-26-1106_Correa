@@ -1,0 +1,267 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | AI Predictive Maintenance{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+
+        <span class="hero-label">
+            ● ENGINEERING DATA SCIENCE • AI PREDICTIVE MAINTENANCE
+        </span>
+
+        <h1 class="hero-title">
+            Understanding machine performance,
+            <em>predicting tool wear.</em>
+        </h1>
+
+        <p class="hero-description">
+            An engineering data analysis platform exploring tool wear
+            degradation through statistical analysis, data visualization,
+            and interactive animations using the AI4I 2020 dataset.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="btn-rose">
+                    Explore Dashboard &nbsp; ↗
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-rose">
+                    Explore Project &nbsp; ↗
+                </a>
+
+                <a href="{{ url_for('register') }}" class="btn-outline-rose">
+                    Get Started
+                </a>
+            {% endif %}
+
+        </div>
+
+        <div class="hero-details">
+            <div>
+                <span class="detail-number">01</span>
+                <span>Data Analysis</span>
+            </div>
+
+            <div>
+                <span class="detail-number">02</span>
+                <span>Statistical Insights</span>
+            </div>
+
+            <div>
+                <span class="detail-number">03</span>
+                <span>Predictive Maintenance</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROJECT INTRODUCTION -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-5">
+                <span class="section-label">THE PROJECT</span>
+
+                <h2 class="section-heading">
+                    Exploring the relationship between
+                    <em style="color: var(--rose);">tool wear</em>
+                    and machine performance.
+                </h2>
+            </div>
+
+            <div class="col-lg-7">
+                <p class="section-description">
+                    Tool wear is an important factor in manufacturing
+                    operations. Understanding its behavior can help
+                    identify patterns associated with machine performance
+                    and support maintenance-related decisions.
+                </p>
+
+                <p class="section-description">
+                    This project analyzes tool wear across different
+                    product types and examines its relationship with
+                    rotational speed and torque using statistical methods
+                    and visual representations.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROJECT FEATURES -->
+<section class="section-padding" style="background: #f9eeee;">
+    <div class="container">
+
+        <span class="section-label">WHAT YOU CAN EXPLORE</span>
+
+        <h2 class="section-heading">
+            Data transformed into insights.
+        </h2>
+
+        <p class="section-description mb-5">
+            Explore the different components of the engineering
+            data analysis process.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="rose-card">
+                    <span class="section-label">01</span>
+                    <h3>Statistical Analysis</h3>
+                    <p>
+                        Examine descriptive statistics, variation,
+                        correlations, and outliers in the dataset.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="rose-card">
+                    <span class="section-label">02</span>
+                    <h3>Data Visualization</h3>
+                    <p>
+                        Understand tool wear distribution,
+                        product type comparisons, and relationships
+                        between numerical variables.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="rose-card">
+                    <span class="section-label">03</span>
+                    <h3>Interactive Analysis</h3>
+                    <p>
+                        Explore animated data visualizations that
+                        demonstrate observation progression and
+                        product type comparisons.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- RESEARCH QUESTION -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="rose-card research-card">
+
+            <span class="section-label">RESEARCH FOCUS</span>
+
+            <h2>
+                How does tool wear vary across product types,
+                and how is it associated with rotational speed
+                and torque?
+            </h2>
+
+            <p class="section-description mt-3">
+                The analysis considers Low (L), Medium (M), and
+                High (H) product types using the AI4I 2020 dataset.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT THE STUDENT -->
+{% if current_user.is_authenticated %}
+{% set author_name = current_user.display_name or 'Engineering Student' %}
+
+<section class="section-padding" style="background: #f9eeee;">
+    <div class="container">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-md-3 text-center">
+
+                {% if current_user.image_filename %}
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + current_user.image_filename) }}"
+                        alt="Profile Picture"
+                        width="130"
+                        height="130"
+                        style="object-fit: cover; border-radius: 50%; border: 4px solid var(--blush);"
+                    >
+                {% else %}
+                    <div class="profile-placeholder">
+                        {{ author_name[0]|upper }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="col-md-9">
+                <span class="section-label">PROJECT AUTHOR</span>
+
+                <h2>
+                    Welcome, {{ author_name }}.
+                </h2>
+
+                <p class="section-description">
+                    Electronics Engineering Student
+                    <br>
+                    Technological University of the Philippines – Manila
+                </p>
+
+                <a href="{{ url_for('profile') }}" class="btn-outline-rose">
+                    View My Profile
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+
+<!-- FINAL CALL TO ACTION -->
+<section class="section-padding text-center">
+    <div class="container">
+
+        <span class="section-label">EXPLORE THE ANALYSIS</span>
+
+        <h2>
+            Discover what the data reveals.
+        </h2>
+
+        <p class="section-description mx-auto mb-4">
+            Explore the statistical results and interactive
+            visualizations of tool wear degradation.
+        </p>
+
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}" class="btn-rose">
+                Open Engineering Dashboard ↗
+            </a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn-rose">
+                Sign In to Explore ↗
+            </a>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

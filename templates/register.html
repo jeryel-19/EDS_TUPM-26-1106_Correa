@@ -1,0 +1,153 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register | AI Predictive Maintenance{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-card">
+
+        <div class="auth-heading">
+            <span class="hero-label">JOIN THE PLATFORM</span>
+            <h1>Create Account</h1>
+            <p>Please fill in the details below to get started.</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+
+            {{ form.hidden_tag() }}
+
+            <!-- Email Field -->
+            <div class="form-field">
+                {{ form.email.label }}
+
+                {{ form.email(
+                    size=30,
+                    class_="auth-input",
+                    placeholder="student@tup.edu.ph",
+                    autocomplete="email"
+                ) }}
+
+                <small>{{ form.email.description }}</small>
+
+                {% for error in form.email.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-field">
+                {{ form.password.label }}
+
+                <div class="password-wrapper">
+                    {{ form.password(
+                        size=30,
+                        class_="auth-input password-input",
+                        placeholder="Create a password",
+                        autocomplete="new-password"
+                    ) }}
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePassword('password', this)"
+                        aria-label="Show password"
+                    >👁</button>
+                </div>
+
+                {% for error in form.password.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div class="form-field">
+                {{ form.confirm_password.label }}
+
+                <div class="password-wrapper">
+                    {{ form.confirm_password(
+                        size=30,
+                        class_="auth-input password-input",
+                        placeholder="Confirm your password",
+                        autocomplete="new-password"
+                    ) }}
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePassword('confirm_password', this)"
+                        aria-label="Show password"
+                    >👁</button>
+                </div>
+
+                {% for error in form.confirm_password.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(
+                class_="auth-submit",
+                value="Create Account"
+            ) }}
+
+        </form>
+
+        <div class="auth-footer">
+            <p>
+                Already have an account?
+                <a href="{{ url_for('login') }}">Sign in</a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<style>
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .password-input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 17px;
+    opacity: 0.7;
+}
+
+.password-toggle:hover {
+    opacity: 1;
+}
+</style>
+
+<script>
+function togglePassword(fieldId, button) {
+    const field = document.getElementById(fieldId);
+
+    if (!field) return;
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = "🙈";
+        button.setAttribute("aria-label", "Hide password");
+    } else {
+        field.type = "password";
+        button.textContent = "👁";
+        button.setAttribute("aria-label", "Show password");
+    }
+}
+</script>
+
+{% endblock %}
+

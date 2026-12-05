@@ -1,0 +1,133 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Signed Out | AI Predictive Maintenance{% endblock %}
+
+{% block content %}
+
+<section class="logout-section">
+    <div class="logout-card">
+
+        <div class="logout-icon">✓</div>
+
+        <span class="logout-label">SESSION ENDED</span>
+
+        <h1>You have been signed out.</h1>
+
+        <p>
+            Thank you for visiting AI Predictive Maintenance.
+            Your session has ended successfully.
+        </p>
+
+        <a href="{{ url_for('login') }}" class="auth-submit logout-button">
+            Sign In Again
+        </a>
+
+        <a href="{{ url_for('home') }}" class="logout-home">
+            Back to Home
+        </a>
+
+    </div>
+</section>
+
+<style>
+.logout-section {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.logout-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 55px 35px;
+    text-align: center;
+    background: #fffaf8;
+    border: 1px solid #f2d9de;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(120, 70, 85, 0.10);
+    animation: fadeIn 0.8s ease;
+}
+
+.logout-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f2d9de;
+    color: #a75f75;
+    font-size: 38px;
+    animation: popIn 0.7s ease;
+}
+
+.logout-label {
+    color: #a75f75;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.logout-card h1 {
+    margin: 15px 0;
+    color: #784f5c;
+    font-size: 32px;
+}
+
+.logout-card p {
+    margin-bottom: 30px;
+    color: #806d72;
+    line-height: 1.8;
+}
+
+.logout-button {
+    display: inline-block;
+    width: 100%;
+    max-width: 230px;
+    text-decoration: none;
+    padding: 13px 20px;
+}
+
+.logout-home {
+    display: block;
+    margin-top: 22px;
+    color: #a75f75;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.logout-home:hover {
+    text-decoration: underline;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+</style>
+
+{% endblock %}

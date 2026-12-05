@@ -1,0 +1,316 @@
+
+{% extends 'base.html' %}
+
+{% block title %}About | AI Predictive Maintenance{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<section class="page-hero">
+    <div class="container">
+        <span class="section-label">ABOUT THE PROJECT</span>
+
+        <h1 class="hero-title">
+            Understanding tool wear through
+            <em>engineering data analysis.</em>
+        </h1>
+
+        <p class="hero-description">
+            An exploration of machine operating conditions,
+            tool wear degradation, and data-driven maintenance insights.
+        </p>
+    </div>
+</section>
+
+
+<!-- PROJECT BACKGROUND -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row g-5 align-items-center">
+
+            <div class="col-lg-5">
+                <span class="section-label">PROJECT BACKGROUND</span>
+
+                <h2 class="section-heading">
+                    Why study
+                    <em style="color: var(--rose);">tool wear?</em>
+                </h2>
+            </div>
+
+            <div class="col-lg-7">
+                <p class="section-description">
+                    Tool wear is a natural process that occurs during
+                    manufacturing operations. As cutting tools are used,
+                    their condition changes and may affect machining
+                    performance.
+                </p>
+
+                <p class="section-description">
+                    Studying tool wear helps us understand how operating
+                    conditions relate to tool degradation. Statistical
+                    analysis and data visualization can reveal patterns
+                    that support maintenance-related decisions.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- RESEARCH OBJECTIVE -->
+<section class="section-padding" style="background: #f9eeee;">
+    <div class="container">
+
+        <span class="section-label">RESEARCH OBJECTIVE</span>
+
+        <h2 class="section-heading">
+            What does this project investigate?
+        </h2>
+
+        <div class="rose-card research-card">
+
+            <h3>Research Question</h3>
+
+            <h2>
+                How does tool wear vary across product types,
+                and how is it associated with rotational speed
+                and torque?
+            </h2>
+
+            <p class="section-description mt-3">
+                The study compares Low (L), Medium (M), and High (H)
+                product types and examines selected numerical
+                relationships in the dataset.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- DATASET INFORMATION -->
+<section class="section-padding">
+    <div class="container">
+
+        <span class="section-label">DATA SOURCE</span>
+
+        <h2 class="section-heading">
+            AI4I 2020 Predictive Maintenance Dataset
+        </h2>
+
+        <p class="section-description">
+            This project uses the AI4I 2020 Predictive Maintenance
+            Dataset, which contains 10,000 records and 14 columns
+            describing product characteristics, operating conditions,
+            tool wear, and machine failure information.
+        </p>
+
+        <div class="row g-4 mt-3">
+
+            <div class="col-md-4">
+                <div class="rose-card">
+                    <span class="feature-icon">10,000</span>
+                    <h3>Records</h3>
+                    <p>Observations included in the dataset.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="rose-card">
+                    <span class="feature-icon">14</span>
+                    <h3>Variables</h3>
+                    <p>Columns containing product and machine information.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="rose-card">
+                    <span class="feature-icon">3</span>
+                    <h3>Product Types</h3>
+                    <p>Low (L), Medium (M), and High (H).</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rose-card mt-4">
+            <h3>Important Dataset Variables</h3>
+
+            <ul class="dataset-list">
+                <li><strong>Type:</strong> Product quality type (L, M, or H).</li>
+                <li><strong>Tool wear [min]:</strong> Accumulated tool wear time in minutes.</li>
+                <li><strong>Rotational speed [rpm]:</strong> Machine rotational speed.</li>
+                <li><strong>Torque [Nm]:</strong> Machine torque.</li>
+                <li><strong>Air temperature [K]:</strong> Air temperature in Kelvin.</li>
+                <li><strong>Process temperature [K]:</strong> Process temperature in Kelvin.</li>
+                <li><strong>Machine failure:</strong> Indicates whether a machine failure occurred.</li>
+            </ul>
+        </div>
+
+        <p class="section-description mt-4">
+            <strong>Dataset note:</strong> The AI4I 2020 dataset is
+            synthetic. Its records should not be interpreted as actual
+            measurements from individual factory machines. The UDI
+            column is an observation identifier, not a machine identifier.
+        </p>
+
+        <p>
+            <a href="https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="text-link">
+                View the dataset at the UCI Machine Learning Repository ↗
+            </a>
+        </p>
+
+    </div>
+</section>
+
+
+<!-- METHODOLOGY -->
+<section class="section-padding" style="background: #f9eeee;">
+    <div class="container">
+
+        <span class="section-label">METHODOLOGY</span>
+
+        <h2 class="section-heading">
+            How the data is analyzed.
+        </h2>
+
+        <p class="section-description mb-5">
+            The project follows a structured data analysis process.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="rose-card">
+                    <span class="section-label">01</span>
+                    <h3>Data Loading</h3>
+                    <p>
+                        Load the AI4I 2020 dataset using Python
+                        and pandas.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="rose-card">
+                    <span class="section-label">02</span>
+                    <h3>Data Cleaning</h3>
+                    <p>
+                        Check for duplicate records and missing
+                        values before analysis.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="rose-card">
+                    <span class="section-label">03</span>
+                    <h3>Statistical Analysis</h3>
+                    <p>
+                        Calculate descriptive statistics, correlations,
+                        and interquartile range-based outliers.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="rose-card">
+                    <span class="section-label">04</span>
+                    <h3>Product Type Comparison</h3>
+                    <p>
+                        Compare tool wear across Low, Medium,
+                        and High product types.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="rose-card">
+                    <span class="section-label">05</span>
+                    <h3>Data Visualization</h3>
+                    <p>
+                        Create statistical graphs and interactive
+                        animations to explore the results.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="rose-card">
+                    <span class="section-label">06</span>
+                    <h3>Interpretation</h3>
+                    <p>
+                        Examine observed patterns and explain
+                        their relevance to predictive maintenance.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROJECT LIMITATIONS -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="rose-card research-card">
+
+            <span class="section-label">PROJECT SCOPE AND LIMITATIONS</span>
+
+            <h2>Understanding what the analysis can tell us.</h2>
+
+            <p class="section-description mt-3">
+                This project investigates statistical relationships
+                within the available dataset. It does not track
+                individual physical machines over time or establish
+                causal relationships between operating conditions
+                and tool wear.
+            </p>
+
+            <p class="section-description">
+                The dataset is synthetic, so the findings should be
+                interpreted within the limits of its generated records.
+                The analysis is intended for educational and
+                engineering data science purposes.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TECHNOLOGIES -->
+<section class="section-padding text-center">
+    <div class="container">
+
+        <span class="section-label">TOOLS AND TECHNOLOGIES</span>
+
+        <h2 class="section-heading">
+            Built using Python-based tools.
+        </h2>
+
+        <div class="technology-list">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>NumPy</span>
+            <span>pandas</span>
+            <span>Matplotlib</span>
+            <span>Seaborn</span>
+            <span>Plotly</span>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

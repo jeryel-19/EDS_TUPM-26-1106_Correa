@@ -1,0 +1,148 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Students | AI Predictive Maintenance{% endblock %}
+
+{% block content %}
+
+<section class="students-section">
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+        <div class="students-header">
+            <span class="hero-label">STUDENT RECORDS</span>
+            <h1>Student Directory</h1>
+            <p>
+                Manage and view the student records for this research platform.
+            </p>
+        </div>
+
+        <!-- STUDENT COUNT -->
+        <div class="student-count-card">
+            <div class="count-icon">✿</div>
+            <div>
+                <span>Total Registered Students</span>
+                <h2>{{ students|length }}</h2>
+            </div>
+        </div>
+
+        <!-- ADD STUDENT FORM -->
+        {% if current_user.role == 'admin' %}
+        <div class="student-form-card">
+
+            <div class="section-heading">
+                <span class="hero-label">ADMINISTRATION</span>
+                <h2>Add a Student</h2>
+                <p>Enter the student's information below.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('add_student') }}" class="student-add-form">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <div class="student-input-group">
+                    <label for="student-name">Full Name</label>
+                    <input
+                        type="text"
+                        id="student-name"
+                        name="name"
+                        placeholder="Enter full name"
+                        required
+                    >
+                </div>
+
+                <div class="student-input-group">
+                    <label for="student-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="student-email"
+                        name="email"
+                        placeholder="Enter email address"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="student-add-button">
+                    + Add Student
+                </button>
+
+            </form>
+        </div>
+        {% endif %}
+
+        <!-- STUDENT RECORDS -->
+        <div class="student-list-card">
+
+            <div class="section-heading">
+                <span class="hero-label">DIRECTORY</span>
+                <h2>Registered Students</h2>
+                <p>Student information and account records.</p>
+            </div>
+
+            {% if students %}
+            <div class="student-table-wrapper">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Full Name</th>
+                            <th>Email Address</th>
+                            {% if current_user.role == 'admin' %}
+                            <th>Action</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td class="student-name-cell">
+                                {{ student.full_name }}
+                            </td>
+                            <td>{{ student.email }}</td>
+
+                            {% if current_user.role == 'admin' %}
+                            <td>
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('delete_student', id=student.id) }}"
+                                    class="student-delete-form"
+                                    onsubmit="return confirm('Are you sure you want to delete this student?');"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token() }}"
+                                    >
+
+                                    <button type="submit" class="student-delete-button">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+            <div class="student-empty-state">
+                <div class="empty-icon">🌸</div>
+                <h3>No Student Records Yet</h3>
+                <p>Student records will appear here once they are added.</p>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

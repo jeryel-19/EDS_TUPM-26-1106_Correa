@@ -1,0 +1,476 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Research Dashboard | AI Predictive Maintenance{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <!-- DASHBOARD HEADER -->
+        <div class="dashboard-header">
+            <span class="hero-label">
+                ✿ ENGINEERING DATA ANALYTICS • AIM-01
+            </span>
+
+            <h1>Research Dashboard</h1>
+
+            <p>
+                Tool Wear Degradation Analysis using the AI4I 2020
+                Predictive Maintenance Dataset
+            </p>
+
+            <div class="dashboard-project-info">
+                <span><strong>Topic ID:</strong> AIM-01</span>
+                <span><strong>Pillar:</strong> AI and Predictive Maintenance</span>
+                <span><strong>Dataset:</strong> AI4I 2020</span>
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('dashboard') }}"
+                  class="run-analysis-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="run-analysis-btn">
+                    ↻ Run Analysis
+                </button>
+            </form>
+
+            <p class="dashboard-note">
+                Refresh the analysis to regenerate the statistical
+                results and visualizations.
+            </p>
+        </div>
+
+
+        <!-- DATASET OVERVIEW -->
+        <div class="dashboard-card">
+            <div class="section-heading">
+                <span class="hero-label">01 • DATASET</span>
+                <h2>Dataset Overview</h2>
+                <p>
+                    A summary of the observations and variables
+                    included in the analysis.
+                </p>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="stat-card">
+                    <span>Total Records Analyzed</span>
+                    <h3>{{ total_records }}</h3>
+                </div>
+
+                <div class="stat-card">
+                    <span>Numerical Variables</span>
+                    <h3>3</h3>
+                </div>
+
+                <div class="stat-card">
+                    <span>Product Types</span>
+                    <h3>3</h3>
+                </div>
+
+            </div>
+
+            <p class="dashboard-description">
+                The analysis focuses on tool wear, rotational speed,
+                and torque, with product type used for group comparison.
+            </p>
+        </div>
+
+
+        <!-- DATA CLEANING SUMMARY -->
+        <div class="dashboard-card">
+            <div class="section-heading">
+                <span class="hero-label">02 • PREPROCESSING</span>
+                <h2>Data Cleaning Summary</h2>
+                <p>
+                    Records affected by the dataset cleaning operations.
+                </p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Cleaning Operation</th>
+                            <th>Records</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for key, value in cleaning_summary.items() %}
+                        <tr>
+                            <td>{{ key }}</td>
+                            <td>{{ value }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <!-- DATA FILTERING SUMMARY -->
+        <div class="dashboard-card">
+            <div class="section-heading">
+                <span class="hero-label">03 • FILTERING</span>
+                <h2>Data Filtering Summary</h2>
+                <p>
+                    Summary of the selected dataset subset and
+                    filtering operations.
+                </p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Filtering Operation</th>
+                            <th>Records</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for key, value in filtering_summary.items() %}
+                        <tr>
+                            <td>{{ key }}</td>
+                            <td>{{ value }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <!-- DESCRIPTIVE STATISTICS -->
+        <div class="dashboard-card">
+            <div class="section-heading">
+                <span class="hero-label">04 • STATISTICAL ANALYSIS</span>
+                <h2>Descriptive Statistics</h2>
+                <p>
+                    Numerical summaries describing the central tendency,
+                    variability, and distribution of the selected variables.
+                </p>
+            </div>
+
+            {% for variable, values in statistics.items() %}
+
+            <div class="statistics-group">
+                <h3>{{ variable }}</h3>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Statistical Measure</th>
+                                <th>Calculated Value</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for measure, value in values.items() %}
+                            <tr>
+                                <td>{{ measure }}</td>
+                                <td>
+                                    {% if measure == "Count" %}
+                                        {{ value }}
+                                    {% else %}
+                                        {{ "%.3f"|format(value) }}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {% endfor %}
+        </div>
+
+
+        <!-- CORRELATION MATRIX -->
+        <div class="dashboard-card">
+            <div class="section-heading">
+                <span class="hero-label">05 • RELATIONSHIPS</span>
+                <h2>Correlation Matrix</h2>
+                <p>
+                    Pearson correlation coefficients showing the
+                    direction and strength of linear relationships
+                    between numerical variables.
+                </p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+
+                            {% for column in correlation.keys() %}
+                            <th>{{ column }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for row, values in correlation.items() %}
+                        <tr>
+                            <td>{{ row }}</td>
+
+                            {% for column in correlation.keys() %}
+                            <td>
+                                {{ "%.3f"|format(values[column]) }}
+                            </td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="dashboard-description">
+                Correlation describes statistical association.
+                It does not establish a cause-and-effect relationship.
+            </p>
+        </div>
+
+
+        <!-- PRODUCT TYPE COMPARISON -->
+        <div class="dashboard-card">
+            <div class="section-heading">
+                <span class="hero-label">06 • GROUP COMPARISON</span>
+                <h2>Tool Wear by Product Type</h2>
+                <p>
+                    Comparison of tool wear measurements across
+                    the three product categories.
+                </p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Product Type</th>
+                            <th>Count</th>
+                            <th>Mean</th>
+                            <th>Median</th>
+                            <th>Standard Deviation</th>
+                            <th>Minimum</th>
+                            <th>Maximum</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for product_type, values in comparison.items() %}
+                        <tr>
+                            <td>{{ product_type }}</td>
+                            <td>{{ values["count"] }}</td>
+                            <td>{{ "%.2f"|format(values["mean"]) }}</td>
+                            <td>{{ "%.2f"|format(values["median"]) }}</td>
+                            <td>{{ "%.2f"|format(values["std"]) }}</td>
+                            <td>{{ values["min"] }}</td>
+                            <td>{{ values["max"] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="dashboard-description">
+                These group statistics help identify differences
+                in tool wear across product categories.
+            </p>
+        </div>
+
+
+        <!-- OUTLIER DETECTION -->
+        <div class="dashboard-card">
+            <div class="section-heading">
+                <span class="hero-label">07 • OUTLIER ASSESSMENT</span>
+                <h2>Outlier Detection</h2>
+                <p>
+                    The Interquartile Range (IQR) method is used
+                    to identify unusually low or high tool wear values.
+                </p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <span>Tool Wear Outliers</span>
+                    <h3>{{ outlier_count }}</h3>
+                </div>
+            </div>
+
+            <p class="dashboard-description">
+                Statistical outliers are not automatically equipment
+                failures. They require engineering interpretation.
+            </p>
+        </div>
+
+
+        <!-- CLEANED DATA PREVIEW -->
+        <div class="dashboard-card">
+            <div class="section-heading">
+                <span class="hero-label">08 • DATA EXPLORER</span>
+                <h2>Cleaned Dataset Preview</h2>
+                <p>
+                    The first 10 observations after the applied
+                    cleaning and filtering operations.
+                </p>
+            </div>
+
+            {% if data_preview %}
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            {% for column in data_preview[0].keys() %}
+                            <th>{{ column }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in data_preview %}
+                        <tr>
+                            {% for value in record.values() %}
+                            <td>{{ value }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+
+            <p class="dashboard-description">
+                No cleaned records are currently available for preview.
+            </p>
+
+            {% endif %}
+        </div>
+
+
+        <!-- STATIC VISUALIZATIONS -->
+        <div class="dashboard-card">
+            <div class="section-heading">
+                <span class="hero-label">09 • DATA VISUALIZATION</span>
+                <h2>Static Data Visualizations</h2>
+                <p>
+                    Three graphical representations of tool wear
+                    and its relationship with operating conditions.
+                </p>
+            </div>
+
+            <div class="visualization-grid">
+
+                <div class="visualization-item">
+                    <h3>Distribution of Tool Wear</h3>
+
+                    <p>
+                        Examines the frequency and distribution
+                        of tool wear observations.
+                    </p>
+
+                    <img
+                        src="{{ url_for('analysis_files', folder='graphs', filename='tool_wear_distribution.png') }}"
+                        alt="Distribution of Tool Wear"
+                        class="dashboard-graph"
+                    >
+                </div>
+
+                <div class="visualization-item">
+                    <h3>Tool Wear by Product Type</h3>
+
+                    <p>
+                        Compares the distribution of tool wear
+                        across product categories.
+                    </p>
+
+                    <img
+                        src="{{ url_for('analysis_files', folder='graphs', filename='tool_wear_by_type.png') }}"
+                        alt="Tool Wear by Product Type"
+                        class="dashboard-graph"
+                    >
+                </div>
+
+                <div class="visualization-item">
+                    <h3>Tool Wear versus Torque</h3>
+
+                    <p>
+                        Examines the relationship between
+                        tool wear and operating torque.
+                    </p>
+
+                    <img
+                        src="{{ url_for('analysis_files', folder='graphs', filename='tool_wear_vs_torque.png') }}"
+                        alt="Tool Wear versus Torque"
+                        class="dashboard-graph"
+                    >
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- DATA ANIMATIONS -->
+        <div class="dashboard-card">
+            <div class="section-heading">
+                <span class="hero-label">10 • INTERACTIVE ANALYSIS</span>
+                <h2>Interactive Data Animations</h2>
+                <p>
+                    Playable visualizations showing the progression
+                    of observations and comparisons between groups.
+                </p>
+            </div>
+
+            <div class="animation-item">
+                <h3>Cumulative Tool Wear Observations</h3>
+
+                <p>
+                    Reveals accumulated observations to show how
+                    the tool wear distribution develops across
+                    the dataset. Frames represent observation
+                    progression, not chronological machine history.
+                </p>
+
+                <iframe
+                    src="{{ url_for('analysis_files', folder='animations', filename='tool_wear_animation.html') }}"
+                    title="Cumulative Tool Wear Animation"
+                    class="dashboard-animation"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <div class="animation-item">
+                <h3>Tool Wear Comparison Across Product Types</h3>
+
+                <p>
+                    Shows the progression of tool wear comparisons
+                    across product categories.
+                </p>
+
+                <iframe
+                    src="{{ url_for('analysis_files', folder='animations', filename='product_type_animation.html') }}"
+                    title="Product Type Comparison Animation"
+                    class="dashboard-animation"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
