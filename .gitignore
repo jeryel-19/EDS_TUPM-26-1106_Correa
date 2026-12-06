@@ -1,7 +1,23 @@
+# Python
 venv/
 __pycache__/
-*.pyc
-.DS_Store
-instance/
+*.py[cod]
+
+# Environment variables and secrets
 .env
+.env.*
+
+# Database files
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# User uploads
 static/uploads/
+
+# macOS
+.DS_Store
+
+# Temporary files
+*.log

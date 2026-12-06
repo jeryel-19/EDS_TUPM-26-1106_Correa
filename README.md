@@ -1,8 +1,7 @@
-
 # AI Predictive Maintenance
 ## Tool Wear Degradation Analysis
 
-**Developed by:** Princess Jherielle Correa  
+**Developed by:** Princess Jherielle M. Correa  
 **Program:** Bachelor of Science in Electronics Engineering  
 **Institution:** Technological University of the Philippines – Manila  
 **Topic:** AIM-01 – Tool Wear Degradation  
@@ -16,11 +15,15 @@ It explores how tool wear varies across product types and how it is associated w
 
 ## Dataset
 
-- Dataset: AI4I 2020 Predictive Maintenance Dataset
-- Number of records: 10,000
-- Number of variables: 14
-- Product types: L, M, and H
-- Data type: Synthetic dataset
+- **Dataset:** AI4I 2020 Predictive Maintenance Dataset
+- **Source:** UCI Machine Learning Repository
+- **Number of records:** 10,000
+- **Number of variables:** 14
+- **Product types:** L, M, and H
+- **Data type:** Synthetic dataset
+- **License:** CC BY 4.0
+
+**Dataset URL:** https://archive.ics.uci.edu/dataset/601/ai4i
 
 **Important limitation:** The dataset is synthetic. The UDI column is an observation identifier, not a machine identifier or chronological timestamp. Therefore, the analysis does not represent actual machine histories or prove causal relationships.
 
@@ -51,8 +54,10 @@ It explores how tool wear varies across product types and how it is associated w
 - Pandas
 - NumPy
 - Matplotlib
+- Seaborn
 - Plotly
 - Pillow
+- Python-dotenv
 
 ## Project Structure
 
@@ -70,6 +75,11 @@ Final_Project_Correa/
 ├── data/
 │   └── ai4i2020.csv
 │
+├── outputs/
+│   ├── static/
+│   ├── animations/
+│   └── tables/
+│
 ├── static/
 │   ├── css/
 │   ├── graphs/
@@ -86,8 +96,8 @@ Final_Project_Correa/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/jeryel-19/AI_Predictive_Maintenance_Correa.git
-cd AI_Predictive_Maintenance_Correa
+git clone https://github.com/jeryel-19/EDS_TUPM-26-1106_Correa.git
+cd EDS_TUPM-26-1106_Correa
 ```
 
 ### 2. Create a virtual environment
@@ -119,14 +129,29 @@ Never upload your `.env` file to GitHub.
 python app.py
 ```
 
-Open the application at:
+Open the application in your browser:
 
 http://127.0.0.1:5001/
 
-## Research Question
+## Using the Application
 
-How does tool wear vary across product types, and how is it associated with rotational speed and torque?
+1. Open the application in your browser.
+2. Register a new user account.
+3. Log in using your registered credentials.
+4. Open the protected research dashboard.
+5. Submit the dashboard analysis form to run the data analysis and generate the visualizations.
+6. View the statistical results, dataset preview, and generated visualizations.
+7. Open the interactive animations through the dashboard.
+8. View or manage your profile through the profile page.
 
-## Disclaimer
+## Generated Outputs
 
-This project is an academic demonstration of data analysis and predictive maintenance concepts. Findings are based on a synthetic dataset and should not be interpreted as verified real-world machine performance.
+The project generates the following research outputs:
+
+**Static Visualizations**
+- Tool wear distribution
+- Tool wear by product type
+- Tool wear versus torque
+
+**Interactive Animations**
+- Tool wear animation
